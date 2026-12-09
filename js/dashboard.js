@@ -185,6 +185,39 @@ function initRoleUI() {
   if (isPemimpinBiasa) {
     state.tahun = CONFIG.DEFAULT_TAHUN_PENDAFTARAN;
   }
+
+  const bannerRoleEl = document.getElementById('bannerRolePill');
+  if (bannerRoleEl) {
+    bannerRoleEl.textContent = role === 'Pemimpin' ? 'Pemimpin (Read-Only)' : roleLabel;
+  }
+  updateBannerYearPill();
+  syncFilterActiveStyles();
+}
+
+function updateBannerYearPill() {
+  const el = document.getElementById('bannerYearPill');
+  if (!el) return;
+  const tahun = String(state.tahun || '').trim();
+  el.textContent = tahun ? `Tahun ${tahun}` : 'Semua Tahun';
+}
+
+function getKuotaTone(persenTerisi, sisaKuota) {
+  if (sisaKuota <= 0 || persenTerisi >= 100) return 'full';
+  if (persenTerisi >= 75) return 'warn';
+  return 'safe';
+}
+
+function syncFilterActiveStyles() {
+  ['filterSearch', 'filterJenjang', 'filterStatus', 'filterGender'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('filter-active', String(el.value || '').trim() !== '');
+  });
+  const fTahun = document.getElementById('filterTahun');
+  if (fTahun) {
+    const val = String(fTahun.value || '').trim();
+    fTahun.classList.toggle('filter-active', val !== '' && val !== CONFIG.DEFAULT_TAHUN_PENDAFTARAN);
+  }
 }
 
 function bindEvents() {
@@ -247,6 +280,8 @@ function bindEvents() {
     if (fTahun && fTahun.value !== state.tahun) fTahun.value = state.tahun;
     if (jTahun && jTahun.value !== state.tahun) jTahun.value = state.tahun;
 
+    updateBannerYearPill();
+    syncFilterActiveStyles();
     renderPendaftarStats();
     renderPendaftarTable();
     if (state.user.role === 'Pemimpin Utama' || state.user.role === 'Pemimpin') {
@@ -400,30 +435,31 @@ function renderPendaftarStats() {
   const scopeLabel = tahun ? `Tahun ${Helpers.escapeHtml(tahun)}` : 'Semua tahun';
 
   grid.innerHTML = `
-    <div class="stat-card">
-      <div class="stat-label">Total Pendaftar</div>
+    <div class="stat-card stat-card--total">
+      <div class="stat-label"><span class="stat-dot"></span>Total Pendaftar</div>
       <div class="stat-value">${total}</div>
       <div class="stat-sub">${state.user.role === 'Admin' ? Helpers.escapeHtml(state.user.jenjang) : 'Seluruh jenjang'} &bull; ${scopeLabel}</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Sedang Diproses</div>
+    <div class="stat-card stat-card--pending">
+      <div class="stat-label"><span class="stat-dot"></span>Sedang Diproses</div>
       <div class="stat-value">${diproses}</div>
       <div class="stat-sub">Menunggu verifikasi (${scopeLabel})</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Diterima</div>
-      <div class="stat-value" style="color: var(--success);">${diterima}</div>
+    <div class="stat-card stat-card--success">
+      <div class="stat-label"><span class="stat-dot"></span>Diterima</div>
+      <div class="stat-value">${diterima}</div>
       <div class="stat-sub">Lolos seleksi (${scopeLabel})</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-label">Ditolak</div>
-      <div class="stat-value" style="color: var(--danger);">${ditolak}</div>
+    <div class="stat-card stat-card--danger">
+      <div class="stat-label"><span class="stat-dot"></span>Ditolak</div>
+      <div class="stat-value">${ditolak}</div>
       <div class="stat-sub">Tidak lolos seleksi (${scopeLabel})</div>
     </div>
   `;
 }
 
 function renderPendaftarTable() {
+  syncFilterActiveStyles();
   const tbody = document.getElementById('pendaftarTableBody');
   const countBadge = document.getElementById('pendaftarCountBadge');
   if (!tbody) return;
@@ -448,6 +484,7 @@ function renderPendaftarTable() {
   });
 
   if (countBadge) {
+    countBadge.className = 'badge badge-info';
     countBadge.textContent = fTahun ? `${filtered.length} Data (${fTahun})` : `${filtered.length} Data`;
   }
 
@@ -591,23 +628,23 @@ function renderJenjangView() {
 
   if (summaryGrid) {
     summaryGrid.innerHTML = `
-      <div class="stat-card">
-        <div class="stat-label">Total Kuota Yayasan</div>
+      <div class="stat-card stat-card--total">
+        <div class="stat-label"><span class="stat-dot"></span>Total Kuota Yayasan</div>
         <div class="stat-value">${totalKuota}</div>
         <div class="stat-sub">5 jenjang pendidikan tetap</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Pendaftar Masuk</div>
+      <div class="stat-card stat-card--info">
+        <div class="stat-label"><span class="stat-dot"></span>Total Pendaftar Masuk</div>
         <div class="stat-value">${totalPendaftar}</div>
         <div class="stat-sub">Seluruh jenjang &bull; ${scopeLabel}</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Diterima</div>
-        <div class="stat-value" style="color:var(--success);">${totalDiterima}</div>
+      <div class="stat-card stat-card--success">
+        <div class="stat-label"><span class="stat-dot"></span>Total Diterima</div>
+        <div class="stat-value">${totalDiterima}</div>
         <div class="stat-sub">${totalKuota > 0 ? Math.round((totalDiterima / totalKuota) * 100) : 0}% kuota terisi (${scopeLabel})</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Sisa Kuota</div>
+      <div class="stat-card ${totalSisa === 0 ? 'stat-card--danger' : 'stat-card--pending'}">
+        <div class="stat-label"><span class="stat-dot"></span>Total Sisa Kuota</div>
         <div class="stat-value">${totalSisa}</div>
         <div class="stat-sub">Kursi tersedia (${scopeLabel})</div>
       </div>
@@ -616,40 +653,48 @@ function renderJenjangView() {
 
   if (cardsWrap) {
     cardsWrap.innerHTML = stats
-      .map((j) => `
-        <div class="jenjang-card">
+      .map((j) => {
+        const tone = getKuotaTone(j.persen_kuota_terisi, j.sisa_kuota);
+        const badgeCls = tone === 'full' ? 'badge-danger' : tone === 'warn' ? 'badge-warning' : 'badge-success';
+        return `
+        <div class="jenjang-card jenjang-card--${tone}">
           <div class="jenjang-card-top">
             <h3>${Helpers.escapeHtml(j.nama_jenjang)}</h3>
-            <span class="badge badge-success">${j.persen_pendaftar}% Pendaftar</span>
+            <span class="badge ${badgeCls}">${j.persen_pendaftar}% Pendaftar</span>
           </div>
           <div class="progress-track" title="Terisi ${j.persen_kuota_terisi}% dari kuota">
             <div class="progress-fill" style="width:${j.persen_kuota_terisi}%"></div>
           </div>
           <div class="jenjang-metrics">
-            <div>Pendaftar: <strong>${j.total_pendaftar}</strong> (${j.persen_pendaftar}%)</div>
-            <div>Diterima: <strong>${j.diterima}</strong></div>
-            <div>Kuota: <strong>${j.kuota}</strong></div>
-            <div>Sisa Kuota: <strong>${j.sisa_kuota}</strong></div>
+            <div class="jenjang-metric-chip"><span>Pendaftar</span><strong>${j.total_pendaftar} (${j.persen_pendaftar}%)</strong></div>
+            <div class="jenjang-metric-chip"><span>Diterima</span><strong style="color:var(--success);">${j.diterima}</strong></div>
+            <div class="jenjang-metric-chip"><span>Kuota</span><strong>${j.kuota}</strong></div>
+            <div class="jenjang-metric-chip"><span>Sisa Kuota</span><strong style="color:${j.sisa_kuota === 0 ? 'var(--danger)' : '#0f3a5d'};">${j.sisa_kuota}</strong></div>
           </div>
         </div>
-      `)
+      `;
+      })
       .join('');
   }
 
   if (tbody) {
     tbody.innerHTML = stats
-      .map((j) => `
+      .map((j) => {
+        const tone = getKuotaTone(j.persen_kuota_terisi, j.sisa_kuota);
+        const sisaBadge = tone === 'full' ? 'badge-danger' : tone === 'warn' ? 'badge-warning' : 'badge-info';
+        return `
         <tr>
-          <td><strong>${Helpers.escapeHtml(j.kode)}</strong></td>
-          <td>${Helpers.escapeHtml(j.nama_jenjang)}</td>
+          <td><span class="badge badge-neutral">${Helpers.escapeHtml(j.kode)}</span></td>
+          <td><strong>${Helpers.escapeHtml(j.nama_jenjang)}</strong></td>
           <td><strong>${j.kuota}</strong></td>
           <td>${j.total_pendaftar}</td>
           <td><span class="badge badge-neutral">${j.persen_pendaftar}%</span></td>
-          <td>${j.diterima}</td>
-          <td><strong>${j.sisa_kuota}</strong></td>
+          <td><span class="badge badge-success">${j.diterima}</span></td>
+          <td><span class="badge ${sisaBadge}">${j.sisa_kuota}</span></td>
           ${isPemimpinUtama ? `<td><button type="button" class="btn btn-primary btn-sm" onclick="openKuotaModal('${Helpers.escapeHtml(j.kode)}')">Edit Kuota</button></td>` : ''}
         </tr>
-      `)
+      `;
+      })
       .join('');
   }
 }
@@ -693,10 +738,10 @@ function renderAdminTable() {
   tbody.innerHTML = admins
     .map((u) => `
       <tr>
-        <td>${Helpers.escapeHtml(u.id)}</td>
+        <td><span class="badge badge-neutral">${Helpers.escapeHtml(u.id)}</span></td>
         <td><strong>${Helpers.escapeHtml(u.name)}</strong></td>
         <td><code>${Helpers.escapeHtml(u.username)}</code></td>
-        <td>${Helpers.escapeHtml(u.jenjang)}</td>
+        <td><span class="badge badge-info">${Helpers.escapeHtml(u.jenjang)}</span></td>
         <td>
           <div class="action-group">
             <button type="button" class="btn btn-outline btn-sm" onclick="openUserModal('Admin', '${Helpers.escapeHtml(u.id)}')">Edit</button>
@@ -721,10 +766,10 @@ function renderPemimpinTable() {
   tbody.innerHTML = leaders
     .map((u) => `
       <tr>
-        <td>${Helpers.escapeHtml(u.id)}</td>
+        <td><span class="badge badge-neutral">${Helpers.escapeHtml(u.id)}</span></td>
         <td><strong>${Helpers.escapeHtml(u.name)}</strong></td>
         <td><code>${Helpers.escapeHtml(u.username)}</code></td>
-        <td><span class="badge badge-neutral">Read-Only (Pendaftar &amp; Jenjang)</span></td>
+        <td><span class="badge badge-warning">Read-Only (Pendaftar &amp; Jenjang)</span></td>
         <td>
           <div class="action-group">
             <button type="button" class="btn btn-outline btn-sm" onclick="openUserModal('Pemimpin', '${Helpers.escapeHtml(u.id)}')">Edit</button>
