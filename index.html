@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPMB 2027/2028 - Yayasan Ar Rahmah Yosowilangun</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- NAVBAR (Tanpa tombol login/dashboard) -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand">
+        <img src="assets/logo.png" alt="Logo Yayasan Ar Rahmah Yosowilangun" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Yayasan Ar Rahmah</span>
+          <span class="brand-subtitle">Yosowilangun &bull; SPMB 2027/2028</span>
+        </div>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">
+        &#9776;
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#daftar">Daftar</a></li>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION (Dengan Brosur SPMB) -->
+  <section id="beranda" class="bg-section hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content" data-aos="fade-up">
+          <img src="assets/logo.png" alt="Logo Yayasan Ar Rahmah Yosowilangun" class="hero-logo" />
+          <span class="section-badge">SPMB 2027/2028</span>
+          <h1 class="hero-title">Penerimaan Murid Baru Yayasan Ar Rahmah</h1>
+          <p class="hero-desc">
+            Pendidikan Islam terpadu untuk jenjang KB-TK Tahfidz, KBIT, TKIT, SDIT, dan SMPIT.
+          </p>
+
+          <div class="hero-actions">
+            <a href="daftar.html" class="btn btn-accent">Daftar Sekarang</a>
+            <a href="status.html" class="btn btn-outline-light">Cek Status</a>
+          </div>
+        </div>
+
+        <div id="brosur" class="brosur-slider-wrap hero-brosur" data-aos="fade-up" data-aos-delay="120">
+          <div class="brosur-viewport" id="brosurViewport">
+            <div class="brosur-track" id="brosurTrack">
+              <div class="brosur-slide" data-zoom="assets/Brosur%20PPDB%20Yayasan%20.webp">
+                <img src="assets/Brosur%20PPDB%20Yayasan%20.webp" alt="Brosur SPMB Yayasan Ar Rahmah Halaman 1" />
+              </div>
+              <div class="brosur-slide" data-zoom="assets/Brosur%20PPDB%20Yayasan%202.webp">
+                <img src="assets/Brosur%20PPDB%20Yayasan%202.webp" alt="Brosur SPMB Yayasan Ar Rahmah Halaman 2" />
+              </div>
+            </div>
+
+            <button type="button" class="slider-btn prev" id="brosurPrev" aria-label="Slide sebelumnya">&#10094;</button>
+            <button type="button" class="slider-btn next" id="brosurNext" aria-label="Slide berikutnya">&#10095;</button>
+          </div>
+
+          <div class="slider-controls-bottom" id="brosurDots">
+            <button type="button" class="slider-dot active" data-index="0" aria-label="Brosur 1"></button>
+            <button type="button" class="slider-dot" data-index="1" aria-label="Brosur 2"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SECTION DAFTAR (CTA menuju halaman form terpisah) -->
+  <section id="daftar" class="bg-section daftar-cta-section">
+    <div class="container">
+      <div class="cta-banner-card" data-aos="fade-up">
+        <h2>Pendaftaran Peserta Didik Baru</h2>
+        <p>
+          Daftarkan putra-putri Anda untuk Tahun Ajaran 2027/2028 pada jenjang KB-TK Tahfidz, KBIT, TKIT, SDIT, atau SMPIT secara online.
+        </p>
+        <a href="daftar.html" class="btn btn-accent">Daftar Sekarang</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTION STATUS -->
+  <section id="status" class="bg-section status-section">
+    <div class="container">
+      <div class="cta-banner-card" data-aos="fade-up">
+        <h2>Cek Status Pendaftaran</h2>
+        <p>
+          Pantau hasil seleksi penerimaan murid baru menggunakan Nama Lengkap dan Tanggal Lahir calon peserta didik.
+        </p>
+        <a href="status.html" class="btn btn-accent">Lihat Status</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION GALLERY -->
+  <section id="galeri" class="gallery-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-badge section-badge-dark">Galeri</span>
+        <h2 class="section-title">Kegiatan Sekolah</h2>
+        <p class="section-desc">
+          Potret aktivitas belajar dan lingkungan Yayasan Ar Rahmah.
+        </p>
+      </div>
+
+      <div class="gallery-masonry" id="galleryMasonry">
+        <figure class="gallery-item" data-zoom="assets/gallery1.jpeg" data-aos="fade-up">
+          <img src="assets/gallery1.jpeg" alt="Kegiatan Belajar Yayasan Ar Rahmah 1" />
+        </figure>
+        <figure class="gallery-item" data-zoom="assets/gallery2.jpeg" data-aos="fade-up" data-aos-delay="80">
+          <img src="assets/gallery2.jpeg" alt="Kegiatan Belajar Yayasan Ar Rahmah 2" />
+        </figure>
+        <figure class="gallery-item" data-zoom="assets/gallery3.jpeg" data-aos="fade-up" data-aos-delay="160">
+          <img src="assets/gallery3.jpeg" alt="Kegiatan Belajar Yayasan Ar Rahmah 3" />
+        </figure>
+        <figure class="gallery-item" data-zoom="assets/gallery4.jpeg" data-aos="fade-up" data-aos-delay="240">
+          <img src="assets/gallery4.jpeg" alt="Kegiatan Belajar Yayasan Ar Rahmah 4" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KONTAK / FOOTER (Background Flat) -->
+  <footer id="kontak" class="kontak-section">
+    <div class="container">
+      <div class="kontak-grid">
+        <div data-aos="fade-up">
+          <div class="kontak-brand">
+            <img src="assets/logo.png" alt="Logo Yayasan Ar Rahmah Yosowilangun" />
+            <div>
+              <h3>Yayasan Ar Rahmah Yosowilangun</h3>
+              <p>Lumajang, Jawa Timur</p>
+            </div>
+          </div>
+          <p class="kontak-about">
+            Pusat informasi resmi SPMB 2027/2028 jenjang KB-TK Tahfidz, KBIT, TKIT, SDIT, dan SMPIT.
+          </p>
+        </div>
+
+        <div class="kontak-col" data-aos="fade-up" data-aos-delay="80">
+          <h4>Kontak</h4>
+          <div class="contact-simple-list">
+            <a href="https://wa.me/6287788778360" target="_blank" rel="noopener noreferrer" class="contact-simple-link" aria-label="WhatsApp Admin SPMB 087788778360">
+              <svg class="social-simple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.13c-.24.68-1.4 1.3-1.94 1.38-.49.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+              </svg>
+              <span>ADMIN SPMB (087788778360)</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="kontak-col" data-aos="fade-up" data-aos-delay="120">
+          <h4>Media Sosial</h4>
+          <div class="contact-simple-list">
+            <a href="https://www.instagram.com/sdit.arrahmah/?hl=id" target="_blank" rel="noopener noreferrer" class="contact-simple-link" aria-label="Instagram @sdit.arrahmah">
+              <svg class="social-simple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+              </svg>
+              <span>@sdit.arrahmah</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@arrahmahyosowilangun" target="_blank" rel="noopener noreferrer" class="contact-simple-link" aria-label="TikTok @arrahmahyosowilangun">
+              <svg class="social-simple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.13V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.14 15.7a6.34 6.34 0 0 0 10.82 4.48c1.19-1.19 1.85-2.8 1.85-4.48V8.81a8.26 8.26 0 0 0 4.78 1.52V6.88c-.34 0-.68-.06-1-.19z"/>
+              </svg>
+              <span>@arrahmahyosowilangun</span>
+            </a>
+
+            <a href="https://youtube.com/@arrahmahyosowilangun?si=n_519mOEg7bZulmG" target="_blank" rel="noopener noreferrer" class="contact-simple-link" aria-label="YouTube Ar Rahmah Yosowilangun">
+              <svg class="social-simple-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.52 3.55 12 3.55 12 3.55s-7.52 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.86.5 9.38.5 9.38.5s7.52 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4l6.25 3.6-6.25 3.6z"/>
+              </svg>
+              <span>Ar Rahmah Yosowilangun</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright-bar">
+        &copy; 2027 Yayasan Ar Rahmah Yosowilangun
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX GAMBAR BROSUR & GALERI -->
+  <div class="modal-backdrop hidden" id="lightboxModal">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Tutup pratinjau">&times;</button>
+      <img src="" alt="Pratinjau gambar" id="lightboxImg" />
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

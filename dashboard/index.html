@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard SPMB - Yayasan Ar Rahmah Yosowilangun</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <div class="dash-shell" id="dashShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- SIDEBAR (Dihilangkan otomatis untuk Role Admin) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/logo.png" alt="Logo Yayasan Ar Rahmah" />
+        <div class="sidebar-brand-text">
+          <strong>Yayasan Ar Rahmah</strong>
+          <span>Dashboard SPMB 2027/2028</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="nav-item active" data-tab="pendaftar" data-roles="Pemimpin Utama,Pemimpin,Admin">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Data Pendaftar</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="jenjang" data-roles="Pemimpin Utama,Pemimpin">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/>
+            <rect x="7" y="10" width="3" height="7" rx="1"/>
+            <rect x="12" y="6" width="3" height="11" rx="1"/>
+            <rect x="17" y="13" width="3" height="4" rx="1"/>
+          </svg>
+          <span>Data Jenjang</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="admin" data-roles="Pemimpin Utama">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Akun Admin</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="pemimpin" data-roles="Pemimpin Utama">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Akun Pemimpin</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="pengaturan" data-roles="Pemimpin Utama">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-user-card">
+          <div class="sidebar-avatar" id="sidebarUserAvatar">PU</div>
+          <div class="sidebar-user-info">
+            <strong id="sidebarUserName">-</strong>
+            <span id="sidebarUserRole">-</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-logout-btn" id="sidebarLogoutBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu">&#9776;</button>
+          <img src="../assets/logo.png" alt="Logo" class="admin-inline-logo hidden" id="adminInlineLogo" />
+          <div class="topbar-title">
+            <h1 id="pageTitle">Data Pendaftar</h1>
+            <p id="pageSubtitle">Kelola data calon peserta didik baru</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            <span>Muat Ulang</span>
+          </button>
+          <div class="topbar-user-group">
+            <div class="topbar-user-card">
+              <div class="topbar-avatar" id="topbarUserAvatar">AD</div>
+              <div class="topbar-user-info">
+                <strong id="userDisplayName">-</strong>
+                <span id="userRoleLabel">-</span>
+              </div>
+            </div>
+            <button type="button" class="topbar-logout-btn" id="logoutBtn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Keluar</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="dashAlert" class="alert hidden"></div>
+
+        <!-- TAB 1: DATA PENDAFTAR -->
+        <section id="tab-pendaftar" class="tab-panel">
+          <div class="stats-grid" id="pendaftarStatsGrid"></div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Daftar Calon Peserta Didik</h2>
+              <span class="badge badge-neutral" id="pendaftarCountBadge">0 Data</span>
+            </div>
+
+            <div class="filter-bar">
+              <input type="text" id="filterSearch" class="form-control" placeholder="Cari nama, ID, NISN, atau tempat lahir..." aria-label="Cari pendaftar" />
+              <input type="number" id="filterTahun" class="form-control" min="2020" max="2099" value="2027" placeholder="Tahun (cth: 2027)" aria-label="Tahun Pendaftaran" />
+              <select id="filterJenjang" class="form-control" aria-label="Filter Jenjang">
+                <option value="">Semua Jenjang</option>
+                <option value="KB-TK TAHFIDZ">KB-TK TAHFIDZ</option>
+                <option value="KBIT (Kelompok Bermain Islam Terpadu)">KBIT (Kelompok Bermain Islam Terpadu)</option>
+                <option value="TKIT (Taman Kanak-Kanak Islam Terpadu)">TKIT (Taman Kanak-Kanak Islam Terpadu)</option>
+                <option value="SDIT (Sekolah Dasar Islam Terpadu)">SDIT (Sekolah Dasar Islam Terpadu)</option>
+                <option value="SMPIT (Sekolah Menengah Pertama Islam Terpadu)">SMPIT (Sekolah Menengah Pertama Islam Terpadu)</option>
+              </select>
+              <select id="filterStatus" class="form-control" aria-label="Filter Status">
+                <option value="">Semua Status</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Diterima">Diterima</option>
+                <option value="Ditolak">Ditolak</option>
+              </select>
+              <select id="filterGender" class="form-control" aria-label="Filter Gender">
+                <option value="">Semua Gender</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+              <button type="button" class="btn btn-outline" id="resetFilterBtn">Reset</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID / Tgl Daftar</th>
+                    <th>Tahun</th>
+                    <th>Nama Lengkap</th>
+                    <th>Jenjang</th>
+                    <th>NISN</th>
+                    <th>Gender</th>
+                    <th>Keluarga</th>
+                    <th>TTL</th>
+                    <th>Status</th>
+                    <th>Catatan &amp; Petugas</th>
+                    <th id="thPendaftarAksi">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="pendaftarTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DATA JENJANG -->
+        <section id="tab-jenjang" class="tab-panel hidden">
+          <div class="jenjang-year-bar">
+            <div class="jenjang-year-label">
+              <label for="jenjangFilterTahun">Tahun Pendaftaran</label>
+              <span>Kuota dihitung dari pendaftar pada tahun terpilih</span>
+            </div>
+            <input type="number" id="jenjangFilterTahun" class="form-control jenjang-year-input" min="2020" max="2099" value="2027" aria-label="Filter Tahun Kuota Jenjang" />
+          </div>
+
+          <div class="stats-grid" id="jenjangSummaryGrid"></div>
+
+          <div class="jenjang-overview-grid" id="jenjangOverviewCards"></div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Tabel Pengaturan Kuota 5 Jenjang Tetap</h2>
+              <span class="badge badge-neutral">Jenjang bersifat permanen</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode</th>
+                    <th>Nama Jenjang</th>
+                    <th>Kuota</th>
+                    <th>Total Pendaftar</th>
+                    <th>Persentase Pendaftar</th>
+                    <th>Diterima</th>
+                    <th>Sisa Kuota</th>
+                    <th id="thJenjangAksi">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="jenjangTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: AKUN ADMIN -->
+        <section id="tab-admin" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Kelola Akun Admin Jenjang</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="addAdminBtn">+ Tambah Admin</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Jenjang Tugas</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: AKUN PEMIMPIN -->
+        <section id="tab-pemimpin" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Kelola Akun Pemimpin (Read-Only)</h2>
+              <button type="button" class="btn btn-primary btn-sm" id="addPemimpinBtn">+ Tambah Pemimpin</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Hak Akses</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="pemimpinTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: PENGATURAN PEMIMPIN UTAMA -->
+        <section id="tab-pengaturan" class="tab-panel hidden">
+          <div class="panel-card">
+            <div class="panel-head">
+              <h2>Pengaturan Akun Pemimpin Utama</h2>
+            </div>
+            <form id="settingsForm" class="form-stack">
+              <div class="field-group">
+                <label for="setNama">Nama Pemimpin Utama</label>
+                <input type="text" id="setNama" class="form-control" required />
+              </div>
+              <div class="field-group">
+                <label for="setUsername">Username</label>
+                <input type="text" id="setUsername" class="form-control" required />
+              </div>
+              <div class="field-group">
+                <label for="setPassword">Password Baru (Opsional)</label>
+                <input type="password" id="setPassword" class="form-control" placeholder="Kosongkan jika tidak ingin mengubah password" />
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Simpan Pengaturan</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL PROSES PENDAFTAR (TERIMA / TOLAK) -->
+  <div class="modal-backdrop hidden" id="decisionModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="decisionModalTitle">Proses Pendaftar</h3>
+        <button type="button" class="modal-close" data-close="decisionModal">&times;</button>
+      </div>
+      <form id="decisionForm">
+        <input type="hidden" id="decId" />
+        <input type="hidden" id="decStatus" />
+        <p id="decTargetText" style="font-size: 0.9rem; margin-bottom: 12px;"></p>
+        <div class="field-group">
+          <label for="decCatatan">Catatan Keputusan</label>
+          <textarea id="decCatatan" class="form-control" rows="3" placeholder="Tuliskan catatan penerimaan atau alasan penolakan..." required></textarea>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--muted); margin-top: 8px;">
+          Diproses atas nama: <strong id="decActorName">-</strong>
+        </p>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="decisionModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="decSubmitBtn">Simpan Keputusan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT KUOTA JENJANG -->
+  <div class="modal-backdrop hidden" id="kuotaModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3>Edit Kuota Jenjang</h3>
+        <button type="button" class="modal-close" data-close="kuotaModal">&times;</button>
+      </div>
+      <form id="kuotaForm">
+        <input type="hidden" id="kuotaKode" />
+        <div class="field-group" style="margin-bottom: 12px;">
+          <label>Jenjang</label>
+          <input type="text" id="kuotaNamaJenjang" class="form-control" readonly />
+        </div>
+        <div class="field-group">
+          <label for="kuotaNilai">Jumlah Kuota (Kursi)</label>
+          <input type="number" id="kuotaNilai" class="form-control" min="0" required />
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="kuotaModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="kuotaSubmitBtn">Simpan Kuota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT USER (ADMIN & PEMIMPIN) -->
+  <div class="modal-backdrop hidden" id="userModal">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="userModalTitle">Tambah Akun</h3>
+        <button type="button" class="modal-close" data-close="userModal">&times;</button>
+      </div>
+      <form id="userForm">
+        <input type="hidden" id="usrId" />
+        <input type="hidden" id="usrRole" />
+        <div class="field-group" style="margin-bottom: 12px;">
+          <label for="usrName">Nama Lengkap</label>
+          <input type="text" id="usrName" class="form-control" required />
+        </div>
+        <div class="field-group" style="margin-bottom: 12px;">
+          <label for="usrUsername">Username</label>
+          <input type="text" id="usrUsername" class="form-control" required />
+        </div>
+        <div class="field-group" style="margin-bottom: 12px;">
+          <label for="usrPassword" id="usrPasswordLabel">Password</label>
+          <input type="password" id="usrPassword" class="form-control" placeholder="Masukkan password" />
+        </div>
+        <div class="field-group hidden" id="usrJenjangGroup">
+          <label for="usrJenjang">Pilih Jenjang Admin</label>
+          <select id="usrJenjang" class="form-control">
+            <option value="">-- Pilih Jenjang --</option>
+            <option value="KB-TK TAHFIDZ">KB-TK TAHFIDZ</option>
+            <option value="KBIT (Kelompok Bermain Islam Terpadu)">KBIT (Kelompok Bermain Islam Terpadu)</option>
+            <option value="TKIT (Taman Kanak-Kanak Islam Terpadu)">TKIT (Taman Kanak-Kanak Islam Terpadu)</option>
+            <option value="SDIT (Sekolah Dasar Islam Terpadu)">SDIT (Sekolah Dasar Islam Terpadu)</option>
+            <option value="SMPIT (Sekolah Menengah Pertama Islam Terpadu)">SMPIT (Sekolah Menengah Pertama Islam Terpadu)</option>
+          </select>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" data-close="userModal">Batal</button>
+          <button type="submit" class="btn btn-primary" id="usrSubmitBtn">Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

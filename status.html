@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Status Pendaftaran - SPMB Yayasan Ar Rahmah Yosowilangun</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-bg-full">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logo Yayasan Ar Rahmah Yosowilangun" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Yayasan Ar Rahmah</span>
+          <span class="brand-subtitle">Cek Status SPMB 2027/2028</span>
+        </div>
+      </a>
+      <a href="index.html" class="btn btn-outline-light" style="padding: 8px 16px; font-size: 0.88rem;">
+        &larr; Kembali ke Beranda
+      </a>
+    </div>
+  </header>
+
+  <main class="page-center-wrap">
+    <div class="standalone-card">
+      <div class="standalone-head">
+        <img src="assets/logo.png" alt="Logo Yayasan Ar Rahmah" />
+        <h1>Cek Status Pendaftaran</h1>
+        <p>Masukkan Nama Lengkap dan Tanggal Lahir calon peserta didik sesuai data pendaftaran.</p>
+      </div>
+
+      <div id="statusAlert" class="alert hidden"></div>
+
+      <form id="statusCheckForm">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="cekNama">Nama Lengkap Calon Peserta Didik</label>
+            <input type="text" id="cekNama" class="form-control" placeholder="Contoh: Muhammad Fatih Al-Ghazali" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="cekTanggalLahir">Tanggal Lahir</label>
+            <input type="date" id="cekTanggalLahir" class="form-control" required />
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn btn-primary" id="cekBtn" style="width: 100%;">
+              Cek Status Pendaftaran
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="statusResult" class="hidden"></div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/status.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Pendaftaran - SPMB Yayasan Ar Rahmah Yosowilangun</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="page-neutral">
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="Logo Yayasan Ar Rahmah Yosowilangun" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Yayasan Ar Rahmah</span>
+          <span class="brand-subtitle">Pendaftaran SPMB 2027/2028</span>
+        </div>
+      </a>
+      <a href="index.html" class="btn btn-outline-dark btn-sm">
+        &larr; Kembali ke Beranda
+      </a>
+    </div>
+  </header>
+
+  <main class="daftar-page-main">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge section-badge-dark">Pendaftaran</span>
+        <h1 class="section-title">Formulir Pendaftaran</h1>
+        <p class="section-desc">
+          Lengkapi biodata calon peserta didik untuk Tahun Ajaran 2027/2028.
+        </p>
+      </div>
+
+      <div class="daftar-grid">
+        <!-- Form di Kiri -->
+        <div class="form-card">
+          <h2 class="form-card-title">Biodata Calon Siswa</h2>
+          <p class="form-card-sub">Isi sesuai Akta Kelahiran / Kartu Keluarga.</p>
+
+          <div id="daftarAlert" class="alert hidden"></div>
+
+          <form id="spmbForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="nama">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="nama" name="nama" class="form-control" placeholder="Nama lengkap calon siswa" required />
+              </div>
+
+              <div class="form-group full">
+                <label for="jenjang">Jenjang <span class="req">*</span></label>
+                <select id="jenjang" name="jenjang" class="form-control" required>
+                  <option value="">-- Pilih Jenjang --</option>
+                  <option value="KB-TK TAHFIDZ">KB-TK TAHFIDZ</option>
+                  <option value="KBIT (Kelompok Bermain Islam Terpadu)">KBIT (Kelompok Bermain Islam Terpadu)</option>
+                  <option value="TKIT (Taman Kanak-Kanak Islam Terpadu)">TKIT (Taman Kanak-Kanak Islam Terpadu)</option>
+                  <option value="SDIT (Sekolah Dasar Islam Terpadu)">SDIT (Sekolah Dasar Islam Terpadu)</option>
+                  <option value="SMPIT (Sekolah Menengah Pertama Islam Terpadu)">SMPIT (Sekolah Menengah Pertama Islam Terpadu)</option>
+                </select>
+                <div id="kuotaInlineInfo" class="kuota-inline-info hidden"></div>
+              </div>
+
+              <div class="form-group full hidden" id="nisnGroup">
+                <label for="nisn">NISN <span class="req">*</span></label>
+                <input type="text" id="nisn" name="nisn" class="form-control" inputmode="numeric" maxlength="12" placeholder="10 digit NISN" />
+              </div>
+
+              <div class="form-group">
+                <label for="gender">Jenis Kelamin <span class="req">*</span></label>
+                <select id="gender" name="gender" class="form-control" required>
+                  <option value="">-- Pilih --</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="tempat_lahir">Tempat Lahir <span class="req">*</span></label>
+                <input type="text" id="tempat_lahir" name="tempat_lahir" class="form-control" placeholder="Lumajang" required />
+              </div>
+
+              <div class="form-group">
+                <label for="anak_ke">Anak Ke <span class="req">*</span></label>
+                <input type="number" id="anak_ke" name="anak_ke" class="form-control" min="1" max="20" placeholder="1" required />
+              </div>
+
+              <div class="form-group">
+                <label for="jumlah_saudara">Jumlah Bersaudara <span class="req">*</span></label>
+                <input type="number" id="jumlah_saudara" name="jumlah_saudara" class="form-control" min="1" max="20" placeholder="2" required />
+              </div>
+
+              <div class="form-group">
+                <label for="tahun_pendaftaran">Tahun Pendaftaran <span class="req">*</span></label>
+                <input type="number" id="tahun_pendaftaran" name="tahun_pendaftaran" class="form-control" min="2020" max="2099" value="2027" required />
+              </div>
+
+              <div class="form-group">
+                <label for="tanggal_lahir">Tanggal Lahir <span class="req">*</span></label>
+                <input type="date" id="tanggal_lahir" name="tanggal_lahir" class="form-control" required />
+              </div>
+
+              <div class="form-group full">
+                <button type="submit" class="btn btn-primary" id="submitDaftarBtn" style="width: 100%;">
+                  Kirim Pendaftaran
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Ringkasan Kuota di Kanan -->
+        <div class="daftar-visual">
+          <div class="daftar-info-box">
+            <div class="kuota-box-head">
+              <h3 id="kuotaBoxTitle">Kuota Jenjang 2027</h3>
+              <span class="kuota-total-pill" id="kuotaTotalBadge">Memuat...</span>
+            </div>
+            <ul class="jenjang-mini-list" id="jenjangMiniList">
+              <li class="kuota-loading"><span>Memuat data kuota jenjang...</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL SUKSES PENDAFTARAN -->
+  <div class="modal-backdrop hidden" id="successModal">
+    <div class="modal-box">
+      <div class="modal-icon">&#10003;</div>
+      <h3>Pendaftaran Berhasil</h3>
+      <p>Data calon peserta didik telah tersimpan.</p>
+      <div class="modal-summary" id="successSummary"></div>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <a href="status.html" class="btn btn-primary">Cek Status Sekarang</a>
+        <button type="button" class="btn btn-outline-dark" id="closeSuccessModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
