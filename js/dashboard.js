@@ -131,7 +131,7 @@ const TAB_META = {
 };
 
 function initRoleUI() {
-  const role = state.user.role;
+  const role = String(state.user.role || '').trim();
   const shell = document.getElementById('dashShell');
   const adminInlineLogo = document.getElementById('adminInlineLogo');
 
@@ -154,13 +154,13 @@ function initRoleUI() {
   if (sidebarAvatarEl) sidebarAvatarEl.textContent = initials;
   if (topbarAvatarEl) topbarAvatarEl.textContent = initials;
 
+  const filterJenjang = document.getElementById('filterJenjang');
   if (role === 'Admin') {
     // Admin hanya akses 1 menu: hilangkan sidebar sepenuhnya
     shell.classList.add('no-sidebar');
     adminInlineLogo?.classList.remove('hidden');
 
     // Kunci & sembunyikan filter jenjang karena data sudah terfilter jenjang admin
-    const filterJenjang = document.getElementById('filterJenjang');
     if (filterJenjang) {
       filterJenjang.value = state.user.jenjang;
       filterJenjang.classList.add('hidden');
@@ -168,20 +168,21 @@ function initRoleUI() {
   } else {
     shell.classList.remove('no-sidebar');
     adminInlineLogo?.classList.add('hidden');
+    filterJenjang?.classList.remove('hidden');
     document.querySelectorAll('#sidebarNav .nav-item').forEach((btn) => {
       const allowed = (btn.dataset.roles || '').split(',').map((s) => s.trim());
-      if (!allowed.includes(role)) {
-        btn.classList.add('hidden');
-      }
+      btn.classList.toggle('hidden', !allowed.includes(role));
     });
   }
 
-  // Pemimpin (Read-Only): sembunyikan kolom Aksi dan input Tahun Pendaftaran
-  if (role === 'Pemimpin') {
-    document.getElementById('thPendaftarAksi')?.classList.add('hidden');
-    document.getElementById('thJenjangAksi')?.classList.add('hidden');
-    document.getElementById('filterTahun')?.classList.add('hidden');
-    document.querySelector('#tab-jenjang .jenjang-year-bar')?.classList.add('hidden');
+  // Hanya Pemimpin biasa (Read-Only) yang disembunyikan kolom Aksi dan input Tahun Pendaftaran;
+  // Pemimpin Utama tetap memiliki input Tahun Pendaftaran.
+  const isPemimpinBiasa = role === 'Pemimpin';
+  document.getElementById('thPendaftarAksi')?.classList.toggle('hidden', isPemimpinBiasa);
+  document.getElementById('thJenjangAksi')?.classList.toggle('hidden', isPemimpinBiasa);
+  document.getElementById('filterTahun')?.classList.toggle('hidden', isPemimpinBiasa);
+  document.querySelector('#tab-jenjang .jenjang-year-bar')?.classList.toggle('hidden', isPemimpinBiasa);
+  if (isPemimpinBiasa) {
     state.tahun = CONFIG.DEFAULT_TAHUN_PENDAFTARAN;
   }
 }
