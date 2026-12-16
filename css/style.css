@@ -495,7 +495,7 @@ footer[id] {
 /* ==================== SECTION DAFTAR & STATUS (CTA DENGAN BG IMAGE) ==================== */
 
 .daftar-cta-section {
-  background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80');
+  background-image: url('../assets/masjid.jpg');
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -755,6 +755,89 @@ footer[id] {
   background: var(--danger-bg);
   border-color: #fecaca;
   color: var(--danger);
+}
+
+.wa-contact-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.wa-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wa-contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-sage);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.wa-contact-link:hover {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.wa-contact-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wa-contact-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #059669;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wa-contact-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.wa-contact-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.25;
+}
+
+.wa-contact-num {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #047857;
+  white-space: nowrap;
+}
+
+.wa-contact-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.wa-contact-note a {
+  color: #059669;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .hidden {

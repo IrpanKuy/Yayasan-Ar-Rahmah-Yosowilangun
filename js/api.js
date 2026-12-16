@@ -168,10 +168,15 @@ const ApiClient = {
 
     if (action === 'getPublicJenjang') {
       const tahun = String(payload.tahun || '').trim();
+      const stats = Helpers.computeJenjangStats(db.jenjang, db.pendaftar, tahun);
       return {
         status: 'success',
         tahun: tahun || 'ALL',
-        data: Helpers.computeJenjangStats(db.jenjang, db.pendaftar, tahun)
+        data: stats.map((j) => ({
+          kode: j.kode,
+          nama_jenjang: j.nama_jenjang,
+          penuh: j.sisa_kuota <= 0
+        }))
       };
     }
 
@@ -207,6 +212,12 @@ const ApiClient = {
       if (!nama || !jenjang || !gender || !tempatLahir || !tanggalLahir) {
         return { status: 'error', message: 'Semua kolom wajib harus diisi.' };
       }
+      if (gender !== 'Laki-laki' && gender !== 'Perempuan') {
+        return { status: 'error', message: 'Jenis kelamin harus Laki-laki atau Perempuan.' };
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalLahir)) {
+        return { status: 'error', message: 'Format tanggal lahir tidak valid.' };
+      }
       if (!/^\d{4}$/.test(tahunPendaftaran)) {
         return { status: 'error', message: 'Tahun pendaftaran harus berupa 4 digit tahun.' };
       }
@@ -215,8 +226,20 @@ const ApiClient = {
       }
       if (!Helpers.requiresNisn(jenjang)) {
         nisn = '';
-      } else if (!nisn) {
-        return { status: 'error', message: `NISN wajib diisi untuk jenjang ${jenjang}.` };
+      } else if (!/^\d{6,12}$/.test(nisn)) {
+        return { status: 'error', message: `NISN wajib berupa angka (6-12 digit) untuk jenjang ${jenjang}.` };
+      }
+
+      const jenjangStat = Helpers.computeJenjangStats(db.jenjang, db.pendaftar, tahunPendaftaran)
+        .find((j) => j.nama_jenjang === jenjang);
+      if (!jenjangStat) {
+        return { status: 'error', message: 'Jenjang yang dipilih tidak valid.' };
+      }
+      if (jenjangStat.sisa_kuota <= 0) {
+        return {
+          status: 'error',
+          message: `Maaf, kuota jenjang ${jenjang} pada tahun ${tahunPendaftaran} sudah penuh.`
+        };
       }
 
       const id = `SPMB-${tahunPendaftaran}-${String(db.pendaftar.length + 1).padStart(3, '0')}`;

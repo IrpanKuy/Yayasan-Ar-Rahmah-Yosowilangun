@@ -207,6 +207,18 @@ function getKuotaTone(persenTerisi, sisaKuota) {
   return 'safe';
 }
 
+function splitJenjangTitle(namaJenjang) {
+  const raw = String(namaJenjang || '').trim();
+  const match = raw.match(/^([^(]+)\(([^)]+)\)$/);
+  if (match) {
+    return { title: match[1].trim(), subtitle: match[2].trim() };
+  }
+  if (raw === 'KB-TK TAHFIDZ') {
+    return { title: 'KB-TK TAHFIDZ', subtitle: 'Program Tahfidz Usia Dini' };
+  }
+  return { title: raw, subtitle: '' };
+}
+
 function syncFilterActiveStyles() {
   ['filterSearch', 'filterJenjang', 'filterStatus', 'filterGender'].forEach((id) => {
     const el = document.getElementById(id);
@@ -656,20 +668,30 @@ function renderJenjangView() {
       .map((j) => {
         const tone = getKuotaTone(j.persen_kuota_terisi, j.sisa_kuota);
         const badgeCls = tone === 'full' ? 'badge-danger' : tone === 'warn' ? 'badge-warning' : 'badge-success';
+        const label = splitJenjangTitle(j.nama_jenjang);
         return `
         <div class="jenjang-card jenjang-card--${tone}">
           <div class="jenjang-card-top">
-            <h3>${Helpers.escapeHtml(j.nama_jenjang)}</h3>
+            <div class="jenjang-card-heading">
+              <h3>${Helpers.escapeHtml(label.title)}</h3>
+              ${label.subtitle ? `<span class="jenjang-card-sub">${Helpers.escapeHtml(label.subtitle)}</span>` : ''}
+            </div>
             <span class="badge ${badgeCls}">${j.persen_pendaftar}% Pendaftar</span>
           </div>
-          <div class="progress-track" title="Terisi ${j.persen_kuota_terisi}% dari kuota">
-            <div class="progress-fill" style="width:${j.persen_kuota_terisi}%"></div>
-          </div>
-          <div class="jenjang-metrics">
-            <div class="jenjang-metric-chip"><span>Pendaftar</span><strong>${j.total_pendaftar} (${j.persen_pendaftar}%)</strong></div>
-            <div class="jenjang-metric-chip"><span>Diterima</span><strong style="color:var(--success);">${j.diterima}</strong></div>
-            <div class="jenjang-metric-chip"><span>Kuota</span><strong>${j.kuota}</strong></div>
-            <div class="jenjang-metric-chip"><span>Sisa Kuota</span><strong style="color:${j.sisa_kuota === 0 ? 'var(--danger)' : '#0f3a5d'};">${j.sisa_kuota}</strong></div>
+          <div class="jenjang-card-body">
+            <div class="progress-head">
+              <span>Kuota terisi</span>
+              <strong>${j.persen_kuota_terisi}%</strong>
+            </div>
+            <div class="progress-track" title="Terisi ${j.persen_kuota_terisi}% dari kuota">
+              <div class="progress-fill" style="width:${j.persen_kuota_terisi}%"></div>
+            </div>
+            <div class="jenjang-metrics">
+              <div class="jenjang-metric-chip"><span>Pendaftar</span><strong>${j.total_pendaftar} (${j.persen_pendaftar}%)</strong></div>
+              <div class="jenjang-metric-chip"><span>Diterima</span><strong style="color:var(--success);">${j.diterima}</strong></div>
+              <div class="jenjang-metric-chip"><span>Kuota</span><strong>${j.kuota}</strong></div>
+              <div class="jenjang-metric-chip"><span>Sisa Kuota</span><strong style="color:${j.sisa_kuota === 0 ? 'var(--danger)' : '#0f3a5d'};">${j.sisa_kuota}</strong></div>
+            </div>
           </div>
         </div>
       `;

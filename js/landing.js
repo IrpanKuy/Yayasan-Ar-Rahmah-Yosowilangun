@@ -132,58 +132,41 @@ function initLightbox() {
   });
 }
 
-function splitJenjangLabel(namaJenjang) {
-  const raw = String(namaJenjang || '').trim();
-  const match = raw.match(/^([^(]+)\(([^)]+)\)$/);
-  if (match) {
-    return {
-      title: match[1].trim(),
-      subtitle: match[2].trim()
-    };
-  }
-  if (raw === 'KB-TK TAHFIDZ') {
-    return {
-      title: 'KB-TK TAHFIDZ',
-      subtitle: 'Program Tahfidz Usia Dini'
-    };
-  }
-  return { title: raw, subtitle: '' };
+function isJenjangFullItem(item) {
+  if (!item) return false;
+  if (typeof item.penuh === 'boolean') return item.penuh;
+  const kuota = Number(item.kuota);
+  const diterima = Number(item.diterima) || 0;
+  const sisa = item.sisa_kuota !== undefined && item.sisa_kuota !== null
+    ? Number(item.sisa_kuota)
+    : (Number.isFinite(kuota) ? kuota - diterima : 1);
+  return Number.isFinite(sisa) && sisa <= 0;
 }
 
-function renderJenjangQuotaList(items) {
-  const miniList = document.getElementById('jenjangMiniList');
-  const totalBadge = document.getElementById('kuotaTotalBadge');
-  if (!miniList) return;
+function syncJenjangSelectOptions(items) {
+  const jenjangSelect = document.getElementById('jenjang');
+  if (!jenjangSelect || !Array.isArray(items)) return;
 
-  const totalKuota = items.reduce((sum, item) => sum + (Number(item.kuota) || 0), 0);
-  const totalSisa = items.reduce((sum, item) => sum + Math.max(0, Number(item.sisa_kuota) || 0), 0);
+  Array.from(jenjangSelect.options).forEach((opt) => {
+    if (!opt.value) return;
+    if (!opt.dataset.baseLabel) {
+      opt.dataset.baseLabel = opt.textContent.trim();
+    }
+    const baseLabel = opt.dataset.baseLabel;
+    const found = items.find((j) => j.nama_jenjang === opt.value);
+    const full = isJenjangFullItem(found);
 
-  if (totalBadge) {
-    totalBadge.textContent = `Sisa ${totalSisa} / ${totalKuota} kursi`;
-  }
-
-  miniList.innerHTML = items
-    .map((j) => {
-      const label = splitJenjangLabel(j.nama_jenjang);
-      const kuota = Number(j.kuota) || 0;
-      const diterima = Number(j.diterima) || 0;
-      const sisaRaw = j.sisa_kuota !== undefined && j.sisa_kuota !== null ? Number(j.sisa_kuota) : kuota - diterima;
-      const sisa = Math.max(0, Number.isFinite(sisaRaw) ? sisaRaw : 0);
-      const isFull = sisa === 0 && kuota > 0;
-
-      return `
-        <li class="kuota-item">
-          <div class="kuota-row-top">
-            <div class="kuota-label">
-              <span class="kuota-title">${Helpers.escapeHtml(label.title)}</span>
-              ${label.subtitle ? `<span class="kuota-sub">${Helpers.escapeHtml(label.subtitle)}</span>` : ''}
-            </div>
-            <span class="kuota-badge${isFull ? ' is-full' : ''}">${isFull ? 'Penuh' : `Sisa ${sisa} / ${kuota}`}</span>
-          </div>
-        </li>
-      `;
-    })
-    .join('');
+    if (full) {
+      opt.disabled = true;
+      opt.textContent = `${baseLabel} (kuota jenjang ini penuh)`;
+      if (jenjangSelect.value === opt.value) {
+        jenjangSelect.value = '';
+      }
+    } else {
+      opt.disabled = false;
+      opt.textContent = baseLabel;
+    }
+  });
 }
 
 function getSelectedTahunPendaftaran() {
@@ -192,39 +175,21 @@ function getSelectedTahunPendaftaran() {
   return /^\d{4}$/.test(val) ? val : CONFIG.DEFAULT_TAHUN_PENDAFTARAN;
 }
 
-async function loadPublicJenjang(showNotif = true) {
-  const miniList = document.getElementById('jenjangMiniList');
-  const titleEl = document.getElementById('kuotaBoxTitle');
-  if (!miniList && !document.getElementById('jenjang')) return;
+async function loadPublicJenjang() {
+  const jenjangSelect = document.getElementById('jenjang');
+  if (!jenjangSelect) return;
 
   const tahun = getSelectedTahunPendaftaran();
-  if (titleEl) {
-    titleEl.textContent = `Kuota Jenjang ${tahun}`;
-  }
-
-  if (showNotif) {
-    Helpers.swalLoadingToast('Mengambil data kuota jenjang...');
-  }
 
   try {
     const res = await ApiClient.request('getPublicJenjang', { tahun }, 'GET');
     if (res.status === 'success' && Array.isArray(res.data)) {
       publicJenjangStats = res.data;
-      renderJenjangQuotaList(res.data);
+      syncJenjangSelectOptions(res.data);
       updateSelectedJenjangInfo();
-      if (showNotif) {
-        Helpers.swalToast({ icon: 'success', title: 'Data kuota jenjang berhasil dimuat', timer: 2000 });
-      }
-    } else if (showNotif) {
-      Helpers.swalToast({ icon: 'error', title: res.message || 'Gagal memuat data kuota', timer: 2600 });
     }
   } catch (err) {
-    if (miniList) {
-      miniList.innerHTML = '<li class="kuota-loading"><span>Informasi kuota akan tampil setelah terhubung.</span></li>';
-    }
-    if (showNotif) {
-      Helpers.swalToast({ icon: 'error', title: 'Gagal terhubung saat memuat data kuota', timer: 2600 });
-    }
+    // Abaikan error latar belakang saat memeriksa ketersediaan jenjang
   }
 }
 
@@ -232,7 +197,6 @@ function updateSelectedJenjangInfo() {
   const jenjangSelect = document.getElementById('jenjang');
   const nisnGroup = document.getElementById('nisnGroup');
   const nisnInput = document.getElementById('nisn');
-  const kuotaInfo = document.getElementById('kuotaInlineInfo');
   if (!jenjangSelect) return;
 
   const val = jenjangSelect.value;
@@ -246,16 +210,6 @@ function updateSelectedJenjangInfo() {
       nisnGroup.classList.add('hidden');
       nisnInput.required = false;
       nisnInput.value = '';
-    }
-  }
-
-  if (kuotaInfo) {
-    const found = publicJenjangStats.find((j) => j.nama_jenjang === val);
-    if (found) {
-      kuotaInfo.textContent = `Kuota tersedia: ${found.sisa_kuota} kursi dari total ${found.kuota} kursi (${found.total_pendaftar} pendaftar masuk).`;
-      kuotaInfo.classList.remove('hidden');
-    } else {
-      kuotaInfo.classList.add('hidden');
     }
   }
 }
@@ -277,7 +231,7 @@ function initFormPendaftaran() {
     const v = String(tahunInput.value || '').trim();
     if (/^\d{4}$/.test(v)) loadPublicJenjang();
   });
-  tahunInput?.addEventListener('change', () => loadPublicJenjang(true));
+  tahunInput?.addEventListener('change', loadPublicJenjang);
 
   closeSuccess?.addEventListener('click', () => {
     successModal?.classList.add('hidden');
@@ -312,6 +266,12 @@ function initFormPendaftaran() {
 
     if (!/^\d{4}$/.test(tahunPendaftaran)) {
       showAlert('Tahun Pendaftaran harus berupa 4 digit angka (contoh: 2027).');
+      return;
+    }
+
+    const selectedStats = publicJenjangStats.find((j) => j.nama_jenjang === jenjang);
+    if (isJenjangFullItem(selectedStats)) {
+      showAlert('Maaf, kuota jenjang ini penuh. Silakan pilih jenjang lain yang masih tersedia.');
       return;
     }
 
@@ -350,7 +310,7 @@ function initFormPendaftaran() {
       form.reset();
       if (tahunInput) tahunInput.value = tahunPendaftaran;
       updateSelectedJenjangInfo();
-      loadPublicJenjang(false);
+      loadPublicJenjang();
 
       if (typeof Swal !== 'undefined' && res.data) {
         const result = await Swal.fire({

@@ -5,7 +5,7 @@
 const CONFIG = {
   // Tempelkan URL Web App Google Apps Script di sini setelah deploy.
   // Biarkan kosong ("") untuk menjalankan Mode Demo Lokal (localStorage) dengan data seed otomatis.
-  API_URL: 'https://script.google.com/macros/s/AKfycbxGqgjlMsSYmzusK56A8FX0pxdvuzVVHCWMO-ArxGIyXTZQc7B6yvULe3NcZZm9gUiRvQ/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycbxz_e4iort-R1YWwwClkB0rJfykXT3npcyopC-tpcPmdXEZLNznNlVaVCcm86EXgnxdLw/exec',
 
   APP_NAME: 'Yayasan Ar Rahmah Yosowilangun',
   TAHUN_AJARAN: '2027/2028',

@@ -302,31 +302,33 @@ body {
 }
 
 .btn-refresh {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #0f3a5d;
+  background: #ffffff;
+  border-color: var(--border);
+  color: var(--primary);
 }
 
 .btn-refresh:hover {
-  background: #e2e8f0;
-  border-color: #94a3b8;
-  color: #0f172a;
+  background: var(--accent-soft);
+  border-color: #a7f3d0;
+  color: var(--accent-brand-hover);
 }
 
 /* ==================== HERO BANNER ==================== */
 
 .dash-hero-banner {
-  background: #0f3a5d;
-  color: #ffffff;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-brand);
   border-radius: var(--radius);
-  padding: 16px 22px;
+  padding: 16px 20px;
   margin-bottom: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  box-shadow: 0 2px 6px rgba(15, 58, 93, 0.12);
+  box-shadow: var(--shadow);
 }
 
 .dash-hero-main {
@@ -337,32 +339,33 @@ body {
 }
 
 .dash-hero-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--accent-soft);
+  border: 1px solid #d1fae5;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #6ee7b7;
+  color: var(--accent-brand);
 }
 
 .dash-hero-icon svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .topbar-title h1 {
-  font-size: 1.22rem;
+  font-size: 1.18rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--primary);
   line-height: 1.25;
 }
 
 .topbar-title p {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--muted);
   margin-top: 2px;
 }
 
@@ -377,37 +380,36 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
 
 .banner-pill-live {
-  background: rgba(16, 185, 129, 0.22);
-  border: 1px solid rgba(110, 231, 183, 0.45);
-  color: #ecfdf5;
+  background: var(--success-bg);
+  border: 1px solid #a7f3d0;
+  color: var(--success);
 }
 
 .live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.3);
+  background: var(--accent-brand);
 }
 
 .banner-pill-year {
-  background: rgba(251, 191, 36, 0.2);
-  border: 1px solid rgba(252, 211, 77, 0.45);
-  color: #fef3c7;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  color: var(--primary);
 }
 
 .banner-pill-role {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  color: #ffffff;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
 }
 
 .topbar-right {
@@ -763,7 +765,7 @@ body {
 
 .jenjang-overview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
   gap: 16px;
   margin-bottom: 22px;
 }
@@ -771,10 +773,14 @@ body {
 .jenjang-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid #0f3a5d;
+  border-top: 4px solid var(--accent-brand);
   border-radius: var(--radius);
   padding: 18px;
   box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .jenjang-card-top {
@@ -782,23 +788,54 @@ body {
   justify-content: space-between;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 10px;
+}
+
+.jenjang-card-heading {
+  min-width: 0;
+  flex: 1;
 }
 
 .jenjang-card-top h3 {
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-size: 0.98rem;
+  font-weight: 800;
   color: var(--primary);
-  line-height: 1.3;
+  line-height: 1.25;
+}
+
+.jenjang-card-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.jenjang-card-top .badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.jenjang-card-body {
+  margin-top: auto;
+}
+
+.progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
 }
 
 .progress-track {
   width: 100%;
-  height: 9px;
+  height: 8px;
   background: #f1f5f9;
   border-radius: 999px;
   overflow: hidden;
-  margin: 10px 0 12px;
+  margin-bottom: 12px;
 }
 
 .progress-fill {
@@ -812,24 +849,34 @@ body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 8px;
 }
 
 .jenjang-metric-chip {
   background: #f8fafc;
+  border: 1px solid #f1f5f9;
   border-radius: var(--radius-sm);
-  padding: 7px 10px;
+  padding: 8px 10px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.jenjang-metric-chip span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .jenjang-metrics strong {
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .jenjang-card--safe { border-top-color: #10b981; }

@@ -298,7 +298,6 @@ function handleGetPublicJenjang_(tahun) {
   for (var i = 0; i < jenjangList.length; i++) {
     var j = jenjangList[i];
     var kuota = Number(j.kuota) || 0;
-    var totalPendaftar = 0;
     var diterima = 0;
 
     for (var p = 0; p < pendaftarList.length; p++) {
@@ -306,21 +305,16 @@ function handleGetPublicJenjang_(tahun) {
       if (targetTahun && getPendaftarYear_(row) !== targetTahun) {
         continue;
       }
-      if (row.jenjang === j.nama_jenjang) {
-        totalPendaftar++;
-        if (row.status === 'Diterima') {
-          diterima++;
-        }
+      if (row.jenjang === j.nama_jenjang && row.status === 'Diterima') {
+        diterima++;
       }
     }
 
+    var sisaKuota = Math.max(0, kuota - diterima);
     result.push({
       kode: j.kode,
       nama_jenjang: j.nama_jenjang,
-      kuota: kuota,
-      total_pendaftar: totalPendaftar,
-      diterima: diterima,
-      sisa_kuota: Math.max(0, kuota - diterima)
+      penuh: sisaKuota <= 0
     });
   }
 
@@ -394,6 +388,14 @@ function handleRegister_(body) {
     return { status: 'error', message: 'Semua kolom wajib harus diisi.' };
   }
 
+  if (gender !== 'Laki-laki' && gender !== 'Perempuan') {
+    return { status: 'error', message: 'Jenis kelamin harus Laki-laki atau Perempuan.' };
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggalLahir)) {
+    return { status: 'error', message: 'Format tanggal lahir tidak valid.' };
+  }
+
   if (!/^\d{4}$/.test(tahunPendaftaran)) {
     return { status: 'error', message: 'Tahun pendaftaran harus berupa 4 digit tahun (contoh: 2027).' };
   }
@@ -405,59 +407,87 @@ function handleRegister_(body) {
   var isNoNisn = NO_NISN_JENJANG.indexOf(jenjang) !== -1;
   if (isNoNisn) {
     nisn = '';
-  } else if (!nisn) {
-    return { status: 'error', message: 'NISN wajib diisi untuk jenjang ' + jenjang + '.' };
+  } else if (!/^\d{6,12}$/.test(nisn)) {
+    return { status: 'error', message: 'NISN wajib berupa angka (6-12 digit) untuk jenjang ' + jenjang + '.' };
   }
 
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var jenjangRows = getRowsAsObjects_(ss.getSheetByName(SHEET_JENJANG), HEADERS_JENJANG);
-  var jenjangValid = false;
-  for (var i = 0; i < jenjangRows.length; i++) {
-    if (jenjangRows[i].nama_jenjang === jenjang) {
-      jenjangValid = true;
-      break;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var jenjangRows = getRowsAsObjects_(ss.getSheetByName(SHEET_JENJANG), HEADERS_JENJANG);
+    var selectedJenjang = null;
+    for (var i = 0; i < jenjangRows.length; i++) {
+      if (jenjangRows[i].nama_jenjang === jenjang) {
+        selectedJenjang = jenjangRows[i];
+        break;
+      }
     }
-  }
-  if (!jenjangValid) {
-    return { status: 'error', message: 'Jenjang yang dipilih tidak valid.' };
-  }
-
-  var sheet = ss.getSheetByName(SHEET_PENDAFTAR);
-  ensureSheetHeaders_(sheet, HEADERS_PENDAFTAR);
-  var nextNum = sheet.getLastRow();
-  var id = 'SPMB-' + tahunPendaftaran + '-' + ('000' + nextNum).slice(-3);
-  var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
-
-  sheet.appendRow([
-    asText_(id),
-    asText_(nowStr),
-    nama,
-    jenjang,
-    asText_(nisn),
-    gender,
-    anakKe,
-    jumlahSaudara,
-    tempatLahir,
-    asText_(tanggalLahir),
-    'Diproses',
-    '',
-    '',
-    '',
-    asText_(tahunPendaftaran)
-  ]);
-
-  return {
-    status: 'success',
-    message: 'Pendaftaran berhasil disimpan.',
-    data: {
-      id: id,
-      nama: nama,
-      jenjang: jenjang,
-      tahun_pendaftaran: tahunPendaftaran,
-      tanggal_daftar: nowStr,
-      status: 'Diproses'
+    if (!selectedJenjang) {
+      return { status: 'error', message: 'Jenjang yang dipilih tidak valid.' };
     }
-  };
+
+    var sheet = ss.getSheetByName(SHEET_PENDAFTAR);
+    ensureSheetHeaders_(sheet, HEADERS_PENDAFTAR);
+    var pendaftarRows = getRowsAsObjects_(sheet, HEADERS_PENDAFTAR);
+
+    // Pengecekan kuota jenjang di sisi server (berdasarkan pendaftar berstatus Diterima pada tahun terpilih)
+    var kuota = Number(selectedJenjang.kuota) || 0;
+    var diterimaCount = 0;
+    for (var p = 0; p < pendaftarRows.length; p++) {
+      var row = pendaftarRows[p];
+      if (
+        getPendaftarYear_(row) === tahunPendaftaran &&
+        row.jenjang === jenjang &&
+        row.status === 'Diterima'
+      ) {
+        diterimaCount++;
+      }
+    }
+    if (kuota - diterimaCount <= 0) {
+      return {
+        status: 'error',
+        message: 'Maaf, kuota jenjang ' + jenjang + ' pada tahun ' + tahunPendaftaran + ' sudah penuh.'
+      };
+    }
+
+    var nextNum = Math.max(sheet.getLastRow(), pendaftarRows.length + 1);
+    var id = 'SPMB-' + tahunPendaftaran + '-' + ('000' + nextNum).slice(-3);
+    var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+
+    sheet.appendRow([
+      asText_(id),
+      asText_(nowStr),
+      nama,
+      jenjang,
+      asText_(nisn),
+      gender,
+      anakKe,
+      jumlahSaudara,
+      tempatLahir,
+      asText_(tanggalLahir),
+      'Diproses',
+      '',
+      '',
+      '',
+      asText_(tahunPendaftaran)
+    ]);
+
+    return {
+      status: 'success',
+      message: 'Pendaftaran berhasil disimpan.',
+      data: {
+        id: id,
+        nama: nama,
+        jenjang: jenjang,
+        tahun_pendaftaran: tahunPendaftaran,
+        tanggal_daftar: nowStr,
+        status: 'Diproses'
+      }
+    };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function handleLogin_(username, password) {
